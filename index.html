@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED · Pinturas y Recubrimientos — Escuela Corriente Alterna</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-tertiary: #eeede9;
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #888780;
+    --border-light: rgba(0,0,0,0.1);
+    --border-mid: rgba(0,0,0,0.18);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --blue-50: #E6F1FB;
+    --blue-100: #B5D4F4;
+    --blue-200: #85B7EB;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --green-50: #EAF3DE;
+    --green-600: #3B6D11;
+    --green-800: #27500A;
+    --amber-50: #FAEEDA;
+    --amber-400: #EF9F27;
+    --amber-800: #633806;
+    --red-50: #FCEBEB;
+    --red-600: #A32D2D;
+    --purple-50: #EEEDFE;
+    --purple-600: #534AB7;
+    --purple-800: #3C3489;
+    --teal-50: #E1F5EE;
+    --teal-800: #085041;
+    --coral-50: #FAECE7;
+    --coral-800: #712B13;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 1.5rem 1rem;
+  }
+
+  .page-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .institution-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+    padding: 10px 16px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-light);
+  }
+  .inst-logo {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: var(--blue-600);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px; font-weight: 600; flex-shrink: 0;
+  }
+  .inst-name { font-size: 12px; color: var(--text-secondary); }
+  .inst-course { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+
+  .red-hero {
+    background: var(--blue-50);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    border: 0.5px solid var(--blue-100);
+  }
+  .red-hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .red-title { font-size: 18px; font-weight: 600; color: var(--blue-800); }
+  .red-sub { font-size: 12px; color: var(--blue-600); margin-top: 2px; }
+  .score-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--amber-50); border: 0.5px solid var(--amber-400);
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 12px; color: var(--amber-800); font-weight: 600; white-space: nowrap;
+  }
+
+  .xp-bar-wrap { margin-top: 8px; }
+  .xp-label { font-size: 11px; color: var(--blue-600); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .xp-bar { height: 7px; background: var(--blue-100); border-radius: 4px; }
+  .xp-fill { height: 100%; border-radius: 4px; background: var(--blue-600); transition: width 0.5s; }
+
+  .badge-row { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; border: 0.5px solid; display: inline-flex; align-items: center; gap: 4px; }
+  .badge-locked { background: var(--bg-secondary); color: var(--text-tertiary); border-color: var(--border-light); }
+  .badge-earned { background: var(--green-50); color: var(--green-800); border-color: #97C459; }
+
+  .phase-nav { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .ph-btn {
+    flex: 1; min-width: 110px; padding: 9px 6px;
+    border-radius: var(--radius-md); border: 0.5px solid var(--border-mid);
+    background: var(--bg-primary); font-size: 12px; cursor: pointer;
+    color: var(--text-secondary); text-align: center; transition: all 0.15s; line-height: 1.3;
+  }
+  .ph-btn.active { background: var(--blue-50); border-color: var(--blue-600); color: var(--blue-800); font-weight: 600; }
+  .ph-btn.done { background: var(--green-50); border-color: #639922; color: var(--green-800); }
+  .ph-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .ph-num { display: block; font-size: 10px; margin-bottom: 3px; opacity: 0.75; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; color: var(--text-secondary);
+    letter-spacing: .05em; text-transform: uppercase;
+    margin: 0 0 .75rem; display: flex; align-items: center; gap: 6px;
+  }
+
+  .pill {
+    background: var(--bg-primary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: .75rem;
+  }
+  .pill-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pill-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--blue-50); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .pill-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .pill-min { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+  .pill-body { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 10px; }
+  .pill-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ptag { font-size: 11px; padding: 2px 9px; border-radius: 20px; }
+  .ptag-int { background: var(--teal-50); color: var(--teal-800); }
+  .ptag-ext { background: var(--coral-50); color: var(--coral-800); }
+  .ptag-amb { background: var(--purple-50); color: var(--purple-800); }
+
+  .expand-btn {
+    font-size: 12px; color: var(--blue-600); background: none;
+    border: none; cursor: pointer; padding: 0; margin-top: 8px; display: block;
+  }
+  .expand-btn:hover { text-decoration: underline; }
+  .pill-extra {
+    display: none; margin-top: 10px; padding-top: 10px;
+    border-top: 0.5px solid var(--border-light);
+  }
+
+  .prop-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 6px; }
+  .prop { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 8px 10px; }
+  .prop-l { font-size: 11px; color: var(--text-tertiary); }
+  .prop-v { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+
+  .ai-box {
+    border: 0.5px solid var(--blue-100); border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem; background: var(--blue-50); margin-bottom: .75rem;
+  }
+  .ai-header { display: flex; align-items: center; gap: 8px; margin-bottom: .75rem; }
+  .ai-label { font-size: 12px; font-weight: 600; color: var(--blue-600); }
+  .ai-body { font-size: 13px; color: var(--blue-800); line-height: 1.65; }
+  .ai-note { font-size: 11px; color: var(--blue-600); margin-top: 8px; opacity: .8; }
+
+  .ask-row { display: flex; gap: 8px; margin-top: .75rem; }
+  .ask-row input {
+    flex: 1; font-size: 13px; padding: 9px 12px;
+    border-radius: var(--radius-md); border: 0.5px solid var(--blue-200);
+    background: var(--bg-primary); color: var(--text-primary);
+    outline: none;
+  }
+  .ask-row input:focus { border-color: var(--blue-600); }
+  .ask-row button {
+    padding: 9px 16px; border-radius: var(--radius-md);
+    border: none; background: var(--blue-600);
+    color: white; font-size: 13px; cursor: pointer; font-weight: 500;
+    transition: background 0.15s;
+  }
+  .ask-row button:hover { background: var(--blue-800); }
+
+  .cta-row { display: flex; justify-content: flex-end; margin-top: 1rem; }
+  .btn-primary {
+    padding: 10px 22px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--blue-600); background: var(--blue-50);
+    color: var(--blue-800); font-size: 13px; cursor: pointer; font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue-100); }
+  .btn-sec {
+    padding: 10px 22px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-mid); background: var(--bg-primary);
+    color: var(--text-primary); font-size: 13px; cursor: pointer;
+    transition: all 0.15s; width: 100%; margin-top: .5rem;
+  }
+  .btn-sec:hover { background: var(--bg-secondary); }
+
+  .match-col-title { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; text-align: center; }
+  .match-item {
+    padding: 9px 10px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-mid); background: var(--bg-primary);
+    font-size: 12px; cursor: pointer; text-align: center; transition: all 0.15s;
+    color: var(--text-primary); line-height: 1.4;
+  }
+  .match-item:hover { background: var(--bg-secondary); }
+  .match-item.sel-a { background: var(--blue-50); border-color: var(--blue-600); color: var(--blue-800); }
+  .match-item.sel-b { background: var(--purple-50); border-color: var(--purple-600); color: var(--purple-800); }
+  .match-item.matched { background: var(--green-50); border-color: #639922; color: var(--green-800); cursor: default; }
+  .match-item.wrong { background: var(--red-50); border-color: #E24B4A; color: var(--red-600); }
+
+  .match-feedback {
+    font-size: 13px; padding: 10px 14px; border-radius: var(--radius-md);
+    margin-bottom: .75rem; display: none; line-height: 1.5;
+  }
+  .match-feedback.ok { background: var(--green-50); color: var(--green-800); display: block; }
+  .match-feedback.err { background: var(--red-50); color: var(--red-600); display: block; }
+
+  .prog { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .prog-bar { flex: 1; height: 6px; background: var(--bg-secondary); border-radius: 3px; }
+  .prog-fill { height: 100%; border-radius: 3px; background: var(--blue-600); transition: width 0.3s; }
+  .prog-label { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+
+  .q-text { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: .75rem; line-height: 1.5; }
+  .opts { display: flex; flex-direction: column; gap: 7px; }
+  .opt {
+    text-align: left; padding: 10px 14px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-mid); background: var(--bg-primary);
+    font-size: 13px; cursor: pointer; color: var(--text-primary);
+    transition: all 0.15s; line-height: 1.4;
+  }
+  .opt:hover:not(:disabled) { background: var(--bg-secondary); }
+  .opt.ok { background: var(--green-50); border-color: #639922; color: var(--green-800); }
+  .opt.bad { background: var(--red-50); border-color: #E24B4A; color: var(--red-600); }
+
+  .fb {
+    font-size: 13px; padding: 10px 14px; border-radius: var(--radius-md);
+    margin: .75rem 0; line-height: 1.55; display: none;
+  }
+  .fb.ok { background: var(--green-50); color: var(--green-800); display: block; }
+  .fb.bad { background: var(--red-50); color: var(--red-600); display: block; }
+  .fb.info { background: var(--blue-50); color: var(--blue-800); display: block; }
+
+  .q-nav { display: flex; justify-content: flex-end; margin-top: .5rem; }
+
+  .result-big {
+    text-align: center; padding: 1.75rem;
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg); background: var(--bg-primary); margin-bottom: 1rem;
+  }
+  .result-pct { font-size: 52px; font-weight: 700; }
+  .result-sub { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+
+  .answers-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 1rem; }
+  .ans-row { display: flex; gap: 10px; padding: 9px 12px; border-radius: var(--radius-md); font-size: 13px; align-items: flex-start; }
+  .ans-row.ok { background: var(--green-50); color: var(--green-800); }
+  .ans-row.bad { background: var(--red-50); color: var(--red-600); }
+  .ans-detail { font-size: 12px; opacity: .85; margin-top: 2px; }
+
+  .footer {
+    margin-top: 2rem; text-align: center;
+    font-size: 11px; color: var(--text-tertiary); line-height: 1.7;
+    padding-top: 1rem; border-top: 0.5px solid var(--border-light);
+  }
+
+  @media (max-width: 500px) {
+    .match-item { font-size: 11px; padding: 7px 6px; }
+    .phase-nav { gap: 4px; }
+    .ph-btn { min-width: 80px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="institution-bar">
+    <div class="inst-logo">CA</div>
+    <div>
+      <div class="inst-name">Escuela Corriente Alterna</div>
+      <div class="inst-course">Acabados para Interiores y Exteriores · Diseño de Interiores y Gestión de Proyectos</div>
+    </div>
+  </div>
+
+  <div class="red-hero">
+    <div class="red-hero-top">
+      <div>
+        <div class="red-title">Pinturas y Recubrimientos</div>
+        <div class="red-sub">Recurso Educativo Digital · Módulo de microlearning · Máx. 15 min</div>
+      </div>
+      <div class="score-chip"><i class="ti ti-star" style="font-size:14px"></i> <span id="totalXP">0</span> XP</div>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label"><span>Progreso del módulo</span><span id="xpPct">0%</span></div>
+      <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+    </div>
+    <div class="badge-row" id="badgeRow">
+      <span class="badge badge-locked" id="b1"><i class="ti ti-eye"></i> Explorador</span>
+      <span class="badge badge-locked" id="b2"><i class="ti ti-puzzle"></i> Clasificador</span>
+      <span class="badge badge-locked" id="b3"><i class="ti ti-brain"></i> Evaluado</span>
+      <span class="badge badge-locked" id="b4"><i class="ti ti-award"></i> Experto</span>
+    </div>
+  </div>
+
+  <div class="phase-nav" id="phaseNav">
+    <button class="ph-btn active" id="phBtn0" onclick="goPhase(0)"><span class="ph-num">Fase 1 · 5 min</span>Explorar</button>
+    <button class="ph-btn" id="phBtn1" onclick="goPhase(1)" disabled><span class="ph-num">Fase 2 · 4 min</span>Clasificar</button>
+    <button class="ph-btn" id="phBtn2" onclick="goPhase(2)" disabled><span class="ph-num">Fase 3 · 4 min</span>Evaluar</button>
+    <button class="ph-btn" id="phBtn3" onclick="goPhase(3)" disabled><span class="ph-num">Fase 4</span>Resultados</button>
+  </div>
+
+  <!-- FASE 1: MICROLEARNING -->
+  <div id="phase0" class="panel active">
+    <div class="section-label"><i class="ti ti-book"></i> Microlearning — Exploración de materiales</div>
+
+    <div class="pill">
+      <div class="pill-header">
+        <div class="pill-icon"><i class="ti ti-droplet" style="font-size:17px;color:#185FA5"></i></div>
+        <div><div class="pill-title">Pinturas base agua</div><div class="pill-min"><i class="ti ti-clock"></i> ~1.5 min</div></div>
+      </div>
+      <div class="pill-body">Las pinturas base agua usan agua como vehículo. Son de bajo olor, secado rápido y fácil limpieza. Las principales son el <strong>látex</strong> (uso general en muros interiores y exteriores) y la <strong>acrílica</strong> (mayor resistencia UV e intemperie, ideal para fachadas). Ambas se diluyen y limpian con agua.</div>
+      <div class="pill-tags"><span class="ptag ptag-int">Interior</span><span class="ptag ptag-ext">Exterior</span></div>
+      <button class="expand-btn" onclick="toggleExtra('extA',this)">Ver propiedades técnicas ↓</button>
+      <div class="pill-extra" id="extA">
+        <div class="prop-row">
+          <div class="prop"><div class="prop-l">Diluyente</div><div class="prop-v">Agua</div></div>
+          <div class="prop"><div class="prop-l">Secado al tacto</div><div class="prop-v">1–2 horas</div></div>
+          <div class="prop"><div class="prop-l">Capas recomendadas</div><div class="prop-v">2 mínimo</div></div>
+          <div class="prop"><div class="prop-l">Acabados disponibles</div><div class="prop-v">Mate / Satinado</div></div>
+          <div class="prop"><div class="prop-l">VOC (emisiones)</div><div class="prop-v">Bajos</div></div>
+          <div class="prop"><div class="prop-l">Aplicación</div><div class="prop-v">Rodillo / brocha</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pill">
+      <div class="pill-header">
+        <div class="pill-icon"><i class="ti ti-flask" style="font-size:17px;color:#854F0B"></i></div>
+        <div><div class="pill-title">Pinturas base aceite / solvente</div><div class="pill-min"><i class="ti ti-clock"></i> ~1.5 min</div></div>
+      </div>
+      <div class="pill-body">Usan solventes orgánicos como aguarrás. Dan acabados más duros y brillantes. El <strong>esmalte sintético</strong> es el más común: ideal para carpintería (puertas, ventanas, marcos) y superficies metálicas. El <strong>barniz marino</strong> forma una película transparente que protege la madera expuesta al exterior de rayos UV y humedad.</div>
+      <div class="pill-tags"><span class="ptag ptag-amb">Int / Ext</span></div>
+      <button class="expand-btn" onclick="toggleExtra('extB',this)">Ver propiedades técnicas ↓</button>
+      <div class="pill-extra" id="extB">
+        <div class="prop-row">
+          <div class="prop"><div class="prop-l">Diluyente</div><div class="prop-v">Aguarrás</div></div>
+          <div class="prop"><div class="prop-l">Secado al tacto</div><div class="prop-v">6–8 horas</div></div>
+          <div class="prop"><div class="prop-l">Capas recomendadas</div><div class="prop-v">2–3</div></div>
+          <div class="prop"><div class="prop-l">Acabados disponibles</div><div class="prop-v">Brillante / Semi</div></div>
+          <div class="prop"><div class="prop-l">VOC (emisiones)</div><div class="prop-v">Altos</div></div>
+          <div class="prop"><div class="prop-l">Aplicación</div><div class="prop-v">Brocha / pistola</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pill">
+      <div class="pill-header">
+        <div class="pill-icon"><i class="ti ti-package" style="font-size:17px;color:#3C3489"></i></div>
+        <div><div class="pill-title">Recubrimientos especiales</div><div class="pill-min"><i class="ti ti-clock"></i> ~2 min</div></div>
+      </div>
+      <div class="pill-body">Diseñados para condiciones exigentes. La <strong>pintura epóxica</strong> (2 componentes: resina + catalizador) ofrece la mayor dureza química para pisos. El <strong>impermeabilizante</strong> elastomérico protege losas y terrazas. El <strong>estuco veneciano</strong> crea efectos decorativos de mármol. La <strong>pintura termocerámica</strong> reduce la transferencia de calor con microesferas cerámicas.</div>
+      <div class="pill-tags"><span class="ptag ptag-int">Interior</span><span class="ptag ptag-ext">Exterior</span></div>
+      <button class="expand-btn" onclick="toggleExtra('extC',this)">Ver propiedades técnicas ↓</button>
+      <div class="pill-extra" id="extC">
+        <div class="prop-row">
+          <div class="prop"><div class="prop-l">Epóxica — diluyente</div><div class="prop-v">Thinner / agua</div></div>
+          <div class="prop"><div class="prop-l">Epóxica — capas</div><div class="prop-v">2–3</div></div>
+          <div class="prop"><div class="prop-l">Estuco — capas</div><div class="prop-v">3–5</div></div>
+          <div class="prop"><div class="prop-l">Impermeabilizante</div><div class="prop-v">Losas / terrazas</div></div>
+          <div class="prop"><div class="prop-l">Termocerámica</div><div class="prop-v">Muros / techos</div></div>
+          <div class="prop"><div class="prop-l">Barniz marino</div><div class="prop-v">Madera exterior</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-box">
+      <div class="ai-header"><i class="ti ti-message-circle" style="font-size:17px;color:#185FA5"></i><span class="ai-label">Consulta con IA</span></div>
+      <div class="ai-body" id="aiBody0">¿Tienes dudas sobre alguna pintura o recubrimiento? Escribe tu pregunta y recibirás una respuesta pedagógica adaptada al contexto del curso.</div>
+      <div class="ask-row">
+        <input type="text" id="aiInput0" placeholder="Ej: ¿Cuándo uso acrílica en vez de látex?" />
+        <button onclick="askAI(0)"><i class="ti ti-send"></i></button>
+      </div>
+      <div class="ai-note">* La consulta con IA requiere conexión a internet.</div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn-primary" onclick="completePhase(0)">Continuar a Clasificar <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- FASE 2: GAMIFICACIÓN -->
+  <div id="phase1" class="panel">
+    <div class="section-label"><i class="ti ti-puzzle"></i> Actividad gamificada — Relaciona cada material con su uso correcto</div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:.75rem;line-height:1.6">Selecciona un material (columna izquierda) y luego su uso correcto (columna derecha). Cada acierto suma 20 XP. Completa los 6 pares para continuar.</p>
+    <div class="match-feedback" id="matchFb"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.5rem">
+      <div class="match-col-title">Material</div>
+      <div class="match-col-title">Uso principal</div>
+    </div>
+    <div id="matchArea"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.75rem">
+      <span style="font-size:12px;color:var(--text-secondary)">Aciertos: <strong id="matchScore">0</strong> / 6</span>
+      <button class="btn-primary" id="matchNext" style="display:none" onclick="completePhase(1)">Continuar a Evaluación <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- FASE 3: EVALUACIÓN -->
+  <div id="phase2" class="panel">
+    <div class="section-label"><i class="ti ti-clipboard-check"></i> Evaluación formativa — 8 preguntas</div>
+    <div class="prog">
+      <div class="prog-bar"><div class="prog-fill" id="qProg" style="width:0%"></div></div>
+      <span class="prog-label" id="qProgLbl">1 / 8</span>
+    </div>
+    <div id="qArea"></div>
+  </div>
+
+  <!-- FASE 4: RESULTADOS -->
+  <div id="phase3" class="panel">
+    <div class="section-label"><i class="ti ti-award"></i> Resultados y retroalimentación final</div>
+    <div class="result-big" id="resultBig"></div>
+    <div id="resultDetail"></div>
+    <div class="ai-box" id="aiFinalBox">
+      <div class="ai-header"><i class="ti ti-message-circle" style="font-size:17px;color:#185FA5"></i><span class="ai-label">Retroalimentación personalizada con IA</span></div>
+      <div class="ai-body" id="aiFinalBody"><i class="ti ti-loader"></i> Generando retroalimentación según tu desempeño...</div>
+      <div class="ai-note">* La retroalimentación con IA requiere conexión a internet.</div>
+    </div>
+    <button class="btn-sec" onclick="restartAll()"><i class="ti ti-refresh"></i> Reiniciar módulo desde el inicio</button>
+  </div>
+
+  <div class="footer">
+    Recurso Educativo Digital · Escuela Corriente Alterna<br>
+    Acabados para Interiores y Exteriores · Diseño de Interiores y Gestión de Proyectos<br>
+    Principios aplicados: microlearning · gamificación · aprendizaje multimedia · IA pedagógica
+  </div>
+
+</div>
+
+<script>
+const MATCH_PAIRS = [
+  {mat:'Pintura acrílica', use:'Fachadas y exteriores expuestos al sol'},
+  {mat:'Esmalte sintético', use:'Puertas, ventanas y carpintería'},
+  {mat:'Pintura epóxica', use:'Pisos de alta exigencia (garajes, cocinas)'},
+  {mat:'Impermeabilizante', use:'Losas, azoteas y terrazas'},
+  {mat:'Estuco veneciano', use:'Acabado decorativo tipo mármol en interiores'},
+  {mat:'Pintura termocerámica', use:'Reducir transferencia de calor en muros'},
+];
+
+const QUESTIONS = [
+  {q:'¿Cuál es el diluyente correcto para el esmalte sintético?',opts:['Agua','Aguarrás','Thinner epóxico','Alcohol'],c:1,exp:'El esmalte sintético es base aceite; su diluyente es el aguarrás (mineral spirits).'},
+  {q:'Una diseñadora quiere pintar la fachada de un edificio que recibe sol intenso todo el año. ¿Qué pintura recomiendas?',opts:['Pintura látex','Estuco veneciano','Pintura acrílica','Barniz marino'],c:2,exp:'La pintura acrílica tiene alta resistencia UV e intemperie, ideal para fachadas.'},
+  {q:'¿Qué característica hace única a la pintura epóxica frente a las demás?',opts:['Es de un componente','Se aplica solo con brocha fina','Mezcla resina y catalizador en dos componentes','Es exclusiva para interiores'],c:2,exp:'La epóxica es bicomponente (resina + catalizador), lo que genera su dureza y resistencia química excepcionales.'},
+  {q:'¿En qué superficie se recomienda principalmente el impermeabilizante?',opts:['Paredes de dormitorio','Puertas de madera','Losas y azoteas','Muebles de cocina'],c:2,exp:'El impermeabilizante forma una membrana elástica que sella losas, terrazas y azoteas, evitando filtraciones.'},
+  {q:'¿Qué acabado produce el estuco veneciano?',opts:['Brillante industrial uniforme','Mate sin textura','Efecto mármol o piedra natural','Textura rugosa para exterior'],c:2,exp:'El estuco veneciano se aplica en capas y se pule para producir efecto de mármol o piedra natural.'},
+  {q:'Un cliente tiene sensibilidad a los olores fuertes y quiere pintar su dormitorio. ¿Qué tipo de pintura le conviene?',opts:['Esmalte sintético','Pintura base agua (látex o acrílica)','Barniz con solvente','Epóxica bicomponente'],c:1,exp:'Las pinturas base agua tienen bajo contenido de VOC y olor reducido, ideales para espacios habitados.'},
+  {q:'¿Cuántas capas mínimas se recomiendan de pintura látex para una cobertura adecuada?',opts:['1 capa es suficiente','2 capas','4 capas siempre','Depende solo del color elegido'],c:1,exp:'Se recomiendan al menos 2 capas de látex para lograr cobertura uniforme y durabilidad óptima.'},
+  {q:'¿Para qué sirve la pintura termocerámica?',opts:['Impermeabilizar losas y techos','Crear efectos decorativos','Reducir transferencia de calor en muros y techos','Proteger metales de la corrosión'],c:2,exp:'La termocerámica contiene microesferas que reflejan el calor, mejorando el aislamiento térmico del espacio.'},
+];
+
+let xp=0, phase=0, matchDone=0, selA=null, selBEl=null, qIdx=0, qScore=0, qAnswered=false, qUserAns=[];
+const MAX_XP=360;
+
+function updateXP(add){
+  xp+=add;
+  document.getElementById('totalXP').textContent=xp;
+  let pct=Math.round(Math.min(xp/MAX_XP*100,100));
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('xpPct').textContent=pct+'%';
+}
+
+function earnBadge(id){
+  let el=document.getElementById(id);
+  el.className='badge badge-earned';
+}
+
+function toggleExtra(id,btn){
+  let el=document.getElementById(id);
+  if(el.style.display==='block'){
+    el.style.display='none'; btn.textContent='Ver propiedades técnicas ↓';
+  } else {
+    el.style.display='block'; btn.textContent='Ocultar propiedades ↑';
+  }
+}
+
+function goPhase(n){
+  if(n>phase) return;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('phase'+n).classList.add('active');
+  document.querySelectorAll('.ph-btn').forEach((b,i)=>{
+    b.classList.remove('active');
+    if(i===n) b.classList.add('active');
+  });
+}
+
+function completePhase(n){
+  let nextBtn=document.getElementById('phBtn'+(n+1));
+  if(nextBtn) nextBtn.disabled=false;
+  let doneBtn=document.getElementById('phBtn'+n);
+  doneBtn.classList.remove('active');
+  doneBtn.classList.add('done');
+  phase=n+1;
+  if(n===0){ updateXP(30); earnBadge('b1'); initMatch(); }
+  if(n===1){ earnBadge('b2'); initQuiz(); }
+  goPhase(n+1);
+}
+
+function initMatch(){
+  let shuffledUses=[...MATCH_PAIRS.map(p=>p.use)].sort(()=>Math.random()-0.5);
+  let area=document.getElementById('matchArea');
+  area.innerHTML='';
+  MATCH_PAIRS.forEach((pair,i)=>{
+    let row=document.createElement('div');
+    row.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px';
+    row.innerHTML=`<div class="match-item" id="matA${i}" onclick="selectMatchA(${i})">${pair.mat}</div><div class="match-item" id="matB${i}" data-use="${shuffledUses[i]}" onclick="selectMatchB(${i})">${shuffledUses[i]}</div>`;
+    area.appendChild(row);
+  });
+}
+
+function selectMatchA(i){
+  if(document.getElementById('matA'+i).classList.contains('matched')) return;
+  document.querySelectorAll('[id^=matA]').forEach(e=>e.classList.remove('sel-a'));
+  selA=i;
+  document.getElementById('matA'+i).classList.add('sel-a');
+  checkMatchPair();
+}
+
+function selectMatchB(i){
+  if(document.getElementById('matB'+i).classList.contains('matched')) return;
+  document.querySelectorAll('[id^=matB]').forEach(e=>e.classList.remove('sel-b'));
+  selBEl=i;
+  document.getElementById('matB'+i).classList.add('sel-b');
+  checkMatchPair();
+}
+
+function checkMatchPair(){
+  if(selA===null||selBEl===null) return;
+  let aEl=document.getElementById('matA'+selA);
+  let bEl=document.getElementById('matB'+selBEl);
+  let matName=MATCH_PAIRS[selA].mat;
+  let chosenUse=bEl.dataset.use;
+  let correctUse=MATCH_PAIRS[selA].use;
+  let fb=document.getElementById('matchFb');
+  if(chosenUse===correctUse){
+    aEl.classList.remove('sel-a'); bEl.classList.remove('sel-b');
+    aEl.classList.add('matched'); bEl.classList.add('matched');
+    matchDone++; updateXP(20);
+    document.getElementById('matchScore').textContent=matchDone;
+    fb.className='match-feedback ok';
+    fb.innerHTML='<i class="ti ti-check"></i> Correcto: <strong>'+matName+'</strong> → '+correctUse;
+    if(matchDone===6) document.getElementById('matchNext').style.display='inline-block';
+  } else {
+    aEl.classList.add('wrong'); bEl.classList.add('wrong');
+    fb.className='match-feedback err';
+    fb.innerHTML='<i class="ti ti-x"></i> Esa combinación no es correcta. Intenta de nuevo.';
+    setTimeout(()=>{
+      aEl.classList.remove('wrong','sel-a');
+      bEl.classList.remove('wrong','sel-b');
+    },900);
+  }
+  selA=null; selBEl=null;
+}
+
+function initQuiz(){ qIdx=0; qScore=0; qAnswered=false; qUserAns=[]; renderQ(); }
+
+function renderQ(){
+  if(qIdx>=QUESTIONS.length){ renderFinalResults(); return; }
+  let q=QUESTIONS[qIdx];
+  let pct=Math.round(qIdx/QUESTIONS.length*100);
+  document.getElementById('qProg').style.width=pct+'%';
+  document.getElementById('qProgLbl').textContent=(qIdx+1)+' / '+QUESTIONS.length;
+  document.getElementById('qArea').innerHTML=`
+    <div style="margin-bottom:1rem">
+      <div class="q-text">${q.q}</div>
+      <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="pickOpt(${i})">${o}</button>`).join('')}</div>
+    </div>
+    <div class="fb" id="fb"></div>
+    <div class="q-nav">
+      <button class="btn-primary" id="btnNext" style="display:none" onclick="nextQ()">
+        ${qIdx<QUESTIONS.length-1?'Siguiente <i class="ti ti-arrow-right"></i>':'Ver resultados <i class="ti ti-arrow-right"></i>'}
+      </button>
+    </div>`;
+  qAnswered=false;
+}
+
+function pickOpt(i){
+  if(qAnswered) return;
+  qAnswered=true;
+  let q=QUESTIONS[qIdx];
+  document.querySelectorAll('.opt').forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.c) b.classList.add('ok');
+    else if(idx===i&&i!==q.c) b.classList.add('bad');
+  });
+  let fb=document.getElementById('fb');
+  if(i===q.c){
+    qScore++; updateXP(15);
+    fb.className='fb ok';
+    fb.innerHTML='<i class="ti ti-check"></i> <strong>Correcto.</strong> '+q.exp;
+  } else {
+    fb.className='fb bad';
+    fb.innerHTML='<i class="ti ti-x"></i> <strong>Incorrecto.</strong> '+q.exp;
+  }
+  qUserAns.push({q:q.q, ok:i===q.c, chosen:q.opts[i], correct:q.opts[q.c]});
+  document.getElementById('btnNext').style.display='inline-block';
+}
+
+function nextQ(){ qIdx++; renderQ(); }
+
+function renderFinalResults(){
+  earnBadge('b3');
+  let pct=Math.round(qScore/QUESTIONS.length*100);
+  if(pct>=80) earnBadge('b4');
+  phase=3;
+  let phBtn3=document.getElementById('phBtn3');
+  phBtn3.disabled=false;
+  document.getElementById('phBtn2').classList.remove('active');
+  document.getElementById('phBtn2').classList.add('done');
+  goPhase(3);
+  let col=pct>=80?'#27500A':pct>=60?'#633806':'#A32D2D';
+  let msgClass=pct>=80?'ok':pct>=60?'info':'bad';
+  let msg=pct>=80
+    ?'Excelente dominio. Estás listo/a para aplicar estos criterios de selección en tus proyectos de diseño.'
+    :pct>=60
+    ?'Buen avance. Revisa los recubrimientos especiales y sus contextos de uso específicos.'
+    :'Repasa las píldoras de la Fase 1 con atención y vuelve a intentarlo. ¡Puedes mejorar!';
+  document.getElementById('resultBig').innerHTML=`
+    <div class="result-pct" style="color:${col}">${pct}%</div>
+    <div class="result-sub">${qScore} de ${QUESTIONS.length} preguntas correctas · ${xp} XP acumulados</div>
+    <div class="fb ${msgClass}" style="text-align:left;margin-top:1rem">${msg}</div>`;
+  document.getElementById('resultDetail').innerHTML='<div class="answers-list">'+
+    qUserAns.map((a,i)=>`<div class="ans-row ${a.ok?'ok':'bad'}">
+      <i class="ti ti-${a.ok?'check':'x'}" style="margin-top:1px;flex-shrink:0"></i>
+      <div>
+        <div>${i+1}. ${a.q}</div>
+        ${!a.ok?`<div class="ans-detail">Tu respuesta: ${a.chosen} · Correcta: ${a.correct}</div>`:''}
+      </div>
+    </div>`).join('')+
+  '</div>';
+  generateAIFeedback(pct, qScore);
+}
+
+async function generateAIFeedback(pct, score){
+  let wrongTopics=qUserAns.filter(a=>!a.ok).map(a=>a.q).join('; ');
+  let prompt=`Eres un docente de Diseño de Interiores especializado en acabados y pinturas para interiores y exteriores. Un estudiante acaba de completar un módulo de microlearning sobre tipos de pinturas y recubrimientos. Obtuvo ${score} de 8 preguntas correctas (${pct}%). ${wrongTopics?'Se equivocó en estas preguntas: '+wrongTopics+'.':'Respondió todas las preguntas correctamente.'} Escribe una retroalimentación pedagógica breve en español (máximo 4 oraciones): indica su nivel de logro, menciona brevemente qué reforzar si aplica, y da un consejo práctico concreto para su futura práctica profesional como diseñador/a de interiores. Sé alentador, específico y profesional.`;
+  try {
+    let res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    let data=await res.json();
+    let text=data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    document.getElementById('aiFinalBody').textContent=text;
+  } catch(e) {
+    document.getElementById('aiFinalBody').textContent='No fue posible conectar con el servicio de IA. Consulta directamente con tu docente para obtener retroalimentación personalizada sobre tu desempeño.';
+  }
+}
+
+async function askAI(ph){
+  let input=document.getElementById('aiInput'+ph);
+  let body=document.getElementById('aiBody'+ph);
+  let q=input.value.trim();
+  if(!q) return;
+  body.innerHTML='<i class="ti ti-loader"></i> Consultando...';
+  input.value='';
+  let prompt=`Eres un docente de Diseño de Interiores de la Escuela Corriente Alterna. Un estudiante del curso Acabados para Interiores y Exteriores pregunta: "${q}". Responde de forma pedagógica y breve (máximo 3 oraciones claras) en español, orientado al contexto profesional del diseño de interiores. Si la pregunta no corresponde al tema de pinturas y recubrimientos, indícalo amablemente y redirige al estudiante.`;
+  try {
+    let res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    let data=await res.json();
+    let text=data.content.filter(b=>b.type==='text').map(b=>b.text).join('');
+    body.textContent=text;
+  } catch(e) {
+    body.textContent='No se pudo conectar con el servicio de IA en este momento. Intenta de nuevo con conexión a internet.';
+  }
+}
+
+function restartAll(){
+  xp=0; phase=0; matchDone=0; selA=null; selBEl=null;
+  qIdx=0; qScore=0; qAnswered=false; qUserAns=[];
+  document.getElementById('totalXP').textContent='0';
+  document.getElementById('xpFill').style.width='0%';
+  document.getElementById('xpPct').textContent='0%';
+  ['b1','b2','b3','b4'].forEach(b=>{document.getElementById(b).className='badge badge-locked';});
+  document.querySelectorAll('.ph-btn').forEach((b,i)=>{
+    b.classList.remove('active','done');
+    b.disabled=i>0;
+  });
+  document.getElementById('phBtn0').classList.add('active');
+  document.getElementById('aiBody0').textContent='¿Tienes dudas sobre alguna pintura o recubrimiento? Escribe tu pregunta y recibirás una respuesta pedagógica adaptada al contexto del curso.';
+  goPhase(0);
+}
+</script>
+</body>
+</html>
